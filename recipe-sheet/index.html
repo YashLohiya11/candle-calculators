@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printable Candle Recipe &amp; Batch Sheet (Free)</title>
+<meta name="description" content="Free printable candle recipe sheet. Enter your wax, fragrance, container and load, and get a batch sheet with exact amounts to print, save as PDF or share.">
+<link rel="canonical" href="https://yashlohiya11.github.io/candle-calculators/recipe-sheet/">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Candle Maker <span>Calculators</span></a>
+  <nav class="main">
+    <a href="../wax-calculator/">Wax</a>
+    <a href="../fragrance-load-calculator/">Fragrance</a>
+    <a href="../batch-calculator/">Batch</a>
+    <a href="../candle-pricing-calculator/">Pricing</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <div class="no-print">
+    <h1>Printable candle recipe sheet</h1>
+    <p class="lead">Fill in your recipe and get a clean batch sheet with the exact amounts worked out. Print it, save it as a PDF, or share it with a link.</p>
+  </div>
+
+  <form class="calc no-print" id="f" novalidate>
+    <h3 style="margin-top:0">Recipe</h3>
+    <div class="grid">
+      <div class="field"><label for="name">Recipe name</label><input type="text" id="name" value="Vanilla Bean 8 oz" maxlength="80"></div>
+      <div class="field"><label for="batchNo">Batch number</label><input type="text" id="batchNo" value="001" maxlength="20"></div>
+      <div class="field"><label for="date">Date</label><input type="date" id="date"></div>
+      <div class="field"><label for="waxName">Wax</label><input type="text" id="waxName" value="Soy container wax" maxlength="80"></div>
+      <div class="field"><label for="foName">Fragrance oil</label><input type="text" id="foName" value="Vanilla bean" maxlength="80"></div>
+      <div class="field"><label for="container">Container</label><input type="text" id="container" value="8 oz amber jar" maxlength="80"></div>
+      <div class="field"><label for="wick">Wick</label><input type="text" id="wick" value="" placeholder="e.g. size and series" maxlength="80"></div>
+      <div class="field"><label for="dye">Dye (optional)</label><input type="text" id="dye" value="" maxlength="80"></div>
+    </div>
+
+    <h3>Amounts</h3>
+    <div class="grid">
+      <div class="field"><label for="count">Number of candles</label><input type="number" id="count" value="12" min="1" step="1" inputmode="numeric"></div>
+      <div class="field">
+        <label for="fill">Fill weight per candle (wax + oil)</label>
+        <div class="inrow">
+          <input type="number" id="fill" value="7.2" min="0" step="any" inputmode="decimal">
+          <select id="fillUnit" aria-label="Fill weight unit"><option value="oz" selected>oz</option><option value="g">g</option></select>
+        </div>
+        <span class="hint">Not sure? Use the <a href="../wax-calculator/">wax calculator</a>.</span>
+      </div>
+      <div class="field"><label for="pct">Fragrance load (% of wax)</label><input type="number" id="pct" value="8" min="0" max="15" step="0.5" inputmode="decimal"></div>
+      <div class="field"><label for="extra">Extra for spills (%)</label><input type="number" id="extra" value="5" min="0" max="50" step="1" inputmode="decimal"></div>
+      <div class="field">
+        <label for="system">Units on the sheet</label>
+        <select id="system"><option value="imperial">Ounces / pounds</option><option value="metric">Grams / kilograms</option></select>
+      </div>
+    </div>
+
+    <h3>Process</h3>
+    <div class="grid">
+      <div class="field"><label for="tAdd">Add fragrance at</label><input type="text" id="tAdd" value="" placeholder="e.g. 185°F / 85°C" maxlength="40"></div>
+      <div class="field"><label for="tPour">Pour at</label><input type="text" id="tPour" value="" placeholder="e.g. 135°F / 57°C" maxlength="40"></div>
+      <div class="field"><label for="cure">Cure time</label><input type="text" id="cure" value="" placeholder="e.g. 2 weeks" maxlength="40"></div>
+    </div>
+    <div class="field" style="margin-top:14px"><label for="notes">Notes</label><textarea id="notes" rows="3" maxlength="600" placeholder="Room temperature, how the test burn went, changes for next time…"></textarea></div>
+
+    <div class="actions">
+      <button type="button" class="btn" id="print">Print or save as PDF</button>
+      <button type="button" class="btn ghost" id="share">Copy share link</button>
+      <button type="button" class="btn ghost" id="reset">Start a new recipe</button>
+      <span class="note" id="msg" role="status"></span>
+    </div>
+    <p class="note">Your recipe is saved in this browser only, so it's still here next time you visit. Nothing is sent to us.</p>
+  </form>
+
+  <section class="sheet" id="sheet" aria-label="Recipe sheet preview">
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-k">Candle recipe</div>
+        <h2 id="sName">–</h2>
+      </div>
+      <div class="sheet-meta"><div>Batch <strong id="sBatch">–</strong></div><div id="sDate">–</div></div>
+    </div>
+    <table class="sheet-table">
+      <tbody>
+        <tr><th>Wax</th><td id="sWax">–</td></tr>
+        <tr><th>Fragrance oil</th><td id="sFo">–</td></tr>
+        <tr><th>Container</th><td id="sCont">–</td></tr>
+        <tr><th>Wick</th><td id="sWick">–</td></tr>
+        <tr id="rowDye"><th>Dye</th><td id="sDye">–</td></tr>
+      </tbody>
+    </table>
+    <div class="sheet-amounts">
+      <div><div class="sheet-k">Wax to melt</div><div class="sheet-v" id="aWax">–</div><div class="sheet-s" id="aWax-sub"></div></div>
+      <div><div class="sheet-k">Fragrance oil</div><div class="sheet-v" id="aFo">–</div><div class="sheet-s" id="aFo-sub"></div></div>
+      <div><div class="sheet-k">Candles</div><div class="sheet-v" id="aCount">–</div><div class="sheet-s" id="aEach"></div></div>
+    </div>
+    <table class="sheet-table">
+      <tbody>
+        <tr><th>Fragrance load</th><td id="sPct">–</td></tr>
+        <tr><th>Add fragrance at</th><td id="sAdd">–</td></tr>
+        <tr><th>Pour at</th><td id="sPour">–</td></tr>
+        <tr><th>Cure time</th><td id="sCure">–</td></tr>
+      </tbody>
+    </table>
+    <div class="sheet-k" style="margin-top:14px">Notes</div>
+    <div class="sheet-notes" id="sNotes"></div>
+    <div class="sheet-k" style="margin-top:14px">Checklist</div>
+    <ul class="sheet-check">
+      <li>Weigh wax</li><li>Melt and heat</li><li>Add fragrance and stir 2 min</li><li>Pour</li><li>Trim wick after curing</li><li>Test burn</li>
+    </ul>
+    <div class="sheet-foot">Made with Candle Maker Calculators · yashlohiya11.github.io/candle-calculators</div>
+  </section>
+
+  <div class="no-print">
+    <h2>Why keep a recipe sheet?</h2>
+    <p>Candles that turn out great are hard to repeat if you don't write down exactly what you did. A batch sheet records the wax, fragrance, load, temperatures and wick for every pour, so you can make the same candle again or see what to change when one doesn't burn well.</p>
+    <h2>How to use it</h2>
+    <ul>
+      <li><strong>Print a sheet for every batch.</strong> Tape it near your workspace while you pour, then file it with your notes on how the test burn went.</li>
+      <li><strong>Save as PDF</strong> by choosing "Save as PDF" as the printer in the print window.</li>
+      <li><strong>Share a recipe</strong> with the share link. Everything is stored in the link itself, so anyone who opens it sees the same sheet.</li>
+    </ul>
+  </div>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <a href="../">All calculators</a><a href="../about/">About</a><a href="../privacy/">Privacy</a>
+  <p>&copy; <span id="year"></span> Candle Maker Calculators. Results are estimates; test before you pour a full batch.</p>
+</div></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var KEY = 'cmc-recipe-v1';
+  var ids = ['name','batchNo','date','waxName','foName','container','wick','dye','count','fill','fillUnit','pct','extra','system','tAdd','tPour','cure','notes'];
+  var defaults = {};
+  ids.forEach(function (id) { defaults[id] = CC.el(id).value; });
+
+  function today() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
+  function load(obj) { ids.forEach(function (id) { if (obj && typeof obj[id] === 'string') CC.el(id).value = obj[id]; }); }
+  function collect() { var o = {}; ids.forEach(function (id) { o[id] = CC.el(id).value; }); return o; }
+
+  // A shared link wins over what's saved in this browser.
+  var fromHash = null;
+  if (location.hash.length > 1) {
+    try { fromHash = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) { fromHash = null; }
+  }
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; }
+  load(fromHash || saved);
+  if (!CC.el('date').value) CC.el('date').value = today();
+
+  function txt(v) { return v && v.trim() ? v.trim() : '–'; }
+
+  function render() {
+    var sys = CC.val('system');
+    var n = Math.max(1, Math.round(CC.num('count') || 1));
+    var fill = CC.toG(CC.num('fill'), CC.val('fillUnit'));
+    var p = (CC.num('pct') || 0) / 100;
+    var extra = 1 + (CC.num('extra') || 0) / 100;
+    var ok = fill > 0;
+    var wax = fill / (1 + p) * n * extra;
+
+    CC.set('sName', txt(CC.val('name')));
+    CC.set('sBatch', txt(CC.val('batchNo')));
+    var d = CC.val('date');
+    CC.set('sDate', d ? new Date(d + 'T00:00:00').toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '–');
+    CC.set('sWax', txt(CC.val('waxName')));
+    CC.set('sFo', txt(CC.val('foName')));
+    CC.set('sCont', txt(CC.val('container')));
+    CC.set('sWick', txt(CC.val('wick')));
+    CC.set('sDye', txt(CC.val('dye')));
+    CC.el('rowDye').hidden = !CC.val('dye').trim();
+    CC.setMass('aWax', ok ? wax : NaN, sys);
+    CC.setMass('aFo', ok ? wax * p : NaN, sys);
+    CC.set('aCount', String(n));
+    CC.set('aEach', ok ? CC.mass(fill, sys).main + ' fill each' : '');
+    CC.set('sPct', CC.round(p * 100, 1) + '% of wax weight' + (extra > 1 ? ' (amounts include ' + CC.round((extra - 1) * 100, 0) + '% extra)' : ''));
+    CC.set('sAdd', txt(CC.val('tAdd')));
+    CC.set('sPour', txt(CC.val('tPour')));
+    CC.set('sCure', txt(CC.val('cure')));
+    CC.set('sNotes', CC.val('notes').trim());
+
+    try { localStorage.setItem(KEY, JSON.stringify(collect())); } catch (e) { /* storage blocked: sheet still works */ }
+  }
+
+  CC.bind('f', render);
+
+  function say(m) { CC.set('msg', m); setTimeout(function () { CC.set('msg', ''); }, 3000); }
+
+  CC.el('print').addEventListener('click', function () { window.print(); });
+  CC.el('share').addEventListener('click', function () {
+    var url = location.href.split('#')[0] + '#' + encodeURIComponent(JSON.stringify(collect()));
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { say('Link copied.'); }, function () { prompt('Copy this link:', url); });
+    } else { prompt('Copy this link:', url); }
+  });
+  CC.el('reset').addEventListener('click', function () {
+    load(defaults);
+    CC.el('date').value = today();
+    if (location.hash) history.replaceState(null, '', location.pathname);
+    render();
+    say('Started a new recipe.');
+  });
+});
+</script>
+</body>
+</html>
