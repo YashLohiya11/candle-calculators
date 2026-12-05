@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fragrance Load Calculator for Candles (Grams &amp; Ounces)</title>
+<meta name="description" content="Work out how much fragrance oil to add to candle wax for any fragrance load, or find the load % of a recipe. Handles both the % of wax and % of total methods.">
+<link rel="canonical" href="https://example.com/fragrance-load-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">Candle Maker <span>Calculators</span></a>
+  <nav class="main">
+    <a href="/wax-calculator/">Wax</a>
+    <a href="/fragrance-load-calculator/" aria-current="page">Fragrance</a>
+    <a href="/batch-calculator/">Batch</a>
+    <a href="/candle-pricing-calculator/">Pricing</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>Fragrance load calculator</h1>
+  <p class="lead">Get the exact amount of fragrance oil for your wax, or check what fragrance load a recipe works out to.</p>
+
+  <form class="calc" id="f" novalidate>
+    <div class="seg" role="radiogroup" aria-label="What do you want to find?">
+      <label><input type="radio" name="mode" value="amount" checked><span>How much oil to add</span></label>
+      <label><input type="radio" name="mode" value="load"><span>What load % I used</span></label>
+    </div>
+
+    <div class="grid" id="amount-fields">
+      <div class="field">
+        <label for="weight">Weight</label>
+        <div class="inrow">
+          <input type="number" id="weight" value="16" min="0" step="any" inputmode="decimal">
+          <select id="weightUnit" aria-label="Weight unit">
+            <option value="oz" selected>oz</option>
+            <option value="lb">lb</option>
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="basis">That weight is</label>
+        <select id="basis">
+          <option value="wax" selected>Wax only</option>
+          <option value="total">Total fill (wax + oil)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pct">Fragrance load (%)</label>
+        <input type="number" id="pct" value="8" min="0" max="20" step="0.5" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="method">Load is a % of</label>
+        <select id="method">
+          <option value="wax" selected>Wax weight (most common)</option>
+          <option value="total">Total weight</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid" id="load-fields" hidden>
+      <div class="field">
+        <label for="waxW">Wax weight</label>
+        <div class="inrow">
+          <input type="number" id="waxW" value="16" min="0" step="any" inputmode="decimal">
+          <select id="waxWUnit" aria-label="Wax weight unit">
+            <option value="oz" selected>oz</option>
+            <option value="lb">lb</option>
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="oilW">Fragrance oil weight</label>
+        <div class="inrow">
+          <input type="number" id="oilW" value="1.3" min="0" step="any" inputmode="decimal">
+          <select id="oilWUnit" aria-label="Fragrance oil weight unit">
+            <option value="oz" selected>oz</option>
+            <option value="g">g</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:14px">
+      <div class="field">
+        <label for="system">Show results in</label>
+        <select id="system">
+          <option value="imperial">Ounces / pounds</option>
+          <option value="metric">Grams / kilograms</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="results" aria-live="polite" id="amount-results">
+      <div class="result"><div class="k">Fragrance oil</div><div class="v" id="oil">–</div><div class="s" id="oil-sub"></div></div>
+      <div class="result"><div class="k">Wax</div><div class="v" id="wax">–</div><div class="s" id="wax-sub"></div></div>
+      <div class="result"><div class="k">Total fill</div><div class="v" id="total">–</div><div class="s" id="total-sub"></div></div>
+      <div class="result"><div class="k">Same recipe as % of the other method</div><div class="v" id="other">–</div></div>
+    </div>
+    <div class="results" aria-live="polite" id="load-results" hidden>
+      <div class="result"><div class="k">Load as % of wax</div><div class="v" id="ofWax">–</div></div>
+      <div class="result"><div class="k">Load as % of total</div><div class="v" id="ofTotal">–</div></div>
+      <div class="result"><div class="k">Total fill</div><div class="v" id="total2">–</div><div class="s" id="total2-sub"></div></div>
+    </div>
+    <p class="warn" id="warn" hidden>That load is above 12% of the wax. Most container waxes are rated for about 6–10%, and too much oil can seep out of the candle or burn poorly. Check your wax supplier's maximum.</p>
+  </form>
+
+  <h2>What is fragrance load?</h2>
+  <p>Fragrance load is how much fragrance oil a candle contains, written as a percentage. A 10% load means 10 parts oil for every 100 parts of wax (or of the whole candle, depending on the method). Most candle makers use somewhere between 6% and 10%.</p>
+
+  <h2>The two ways to calculate it</h2>
+  <h3>Percentage of wax weight</h3>
+  <p>The method most US suppliers use. You weigh the wax and add a percentage of that weight in oil.</p>
+  <p class="formula">fragrance oil = wax weight × load %<br>example: 16 oz wax × 8% = 1.28 oz oil</p>
+  <h3>Percentage of total weight</h3>
+  <p>Common with UK and European suppliers. The percentage applies to the finished candle (wax plus oil).</p>
+  <p class="formula">fragrance oil = total weight × load %<br>example: 220 g candle × 10% = 22 g oil + 198 g wax</p>
+  <p>The two methods give slightly different amounts for the same number. 10% of the total is the same as about 11.1% of the wax. If a supplier gives a maximum load, check which method they mean.</p>
+
+  <h2>Tips</h2>
+  <ul>
+    <li><strong>Weigh the oil, don't measure it by volume.</strong> Fragrance oils have different densities, so a fluid ounce of one oil doesn't weigh the same as another.</li>
+    <li><strong>More oil isn't always stronger.</strong> Past your wax's limit, extra oil can pool on top or seep out instead of improving the scent.</li>
+    <li><strong>Add oil at your supplier's recommended temperature</strong> and stir gently for about two minutes so it binds with the wax.</li>
+    <li><strong>Let candles cure.</strong> Many waxes, especially soy, smell stronger after curing for one to two weeks.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <details><summary>How much fragrance oil per pound of wax?</summary><p>At 6%, about 0.96 oz. At 8%, about 1.28 oz. At 10%, 1.6 oz. That uses the percentage-of-wax method; 1 lb is 16 oz.</p></details>
+  <details><summary>How much fragrance oil per kilogram of wax?</summary><p>At 6%, 60 g. At 8%, 80 g. At 10%, 100 g, using the percentage-of-wax method.</p></details>
+  <details><summary>What's the maximum fragrance load?</summary><p>It depends on the wax. Many container waxes are rated around 10–12%, some lower. Your wax supplier's data sheet is the reliable source.</p></details>
+
+  <p>Next: <a href="/batch-calculator/">plan a full batch</a> or <a href="/wax-calculator/">work out wax per container</a>.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <a href="/about/">About</a><a href="/privacy/">Privacy</a>
+  <p>&copy; <span id="year"></span> Candle Maker Calculators. Results are estimates; test before you pour a full batch.</p>
+</div></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  CC.bind('f', function () {
+    var mode = CC.radio('mode');
+    var sys = CC.val('system');
+    var isAmount = mode === 'amount';
+    CC.el('amount-fields').hidden = !isAmount;
+    CC.el('amount-results').hidden = !isAmount;
+    CC.el('load-fields').hidden = isAmount;
+    CC.el('load-results').hidden = isAmount;
+
+    var wax, oil, total;
+    if (isAmount) {
+      var w = CC.toG(CC.num('weight'), CC.val('weightUnit'));
+      var p = (CC.num('pct') || 0) / 100;
+      var method = CC.val('method');
+      var basis = CC.val('basis');
+      var valid = w > 0 && p >= 0 && !(method === 'total' && p >= 1);
+
+      if (basis === 'wax') {
+        wax = w;
+        if (method === 'wax') { oil = wax * p; total = wax + oil; }
+        else { total = wax / (1 - p); oil = total * p; }
+      } else {
+        total = w;
+        if (method === 'wax') { wax = total / (1 + p); oil = wax * p; }
+        else { oil = total * p; wax = total - oil; }
+      }
+      if (!valid) { wax = oil = total = NaN; }
+
+      CC.setMass('oil', oil, sys);
+      CC.setMass('wax', wax, sys);
+      CC.setMass('total', total, sys);
+      var otherPct = method === 'wax' ? oil / total : oil / wax;
+      CC.set('other', isFinite(otherPct) ? CC.round(otherPct * 100, 2) + '% of ' + (method === 'wax' ? 'total' : 'wax') : '–');
+      CC.el('warn').hidden = !(oil / wax > 0.12);
+    } else {
+      wax = CC.toG(CC.num('waxW'), CC.val('waxWUnit'));
+      oil = CC.toG(CC.num('oilW'), CC.val('oilWUnit'));
+      var ok = wax > 0 && oil >= 0;
+      total = wax + oil;
+      CC.set('ofWax', ok ? CC.round(oil / wax * 100, 2) + '%' : '–');
+      CC.set('ofTotal', ok ? CC.round(oil / total * 100, 2) + '%' : '–');
+      CC.setMass('total2', ok ? total : NaN, sys);
+      CC.el('warn').hidden = !(ok && oil / wax > 0.12);
+    }
+  });
+});
+</script>
+</body>
+</html>

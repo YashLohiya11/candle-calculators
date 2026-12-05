@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candle Batch Calculator: Wax &amp; Fragrance for a Batch</title>
+<meta name="description" content="Plan a candle batch: total wax and fragrance oil for any number of candles, or how many candles you can make from the wax you have.">
+<link rel="canonical" href="https://example.com/batch-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">Candle Maker <span>Calculators</span></a>
+  <nav class="main">
+    <a href="/wax-calculator/">Wax</a>
+    <a href="/fragrance-load-calculator/">Fragrance</a>
+    <a href="/batch-calculator/" aria-current="page">Batch</a>
+    <a href="/candle-pricing-calculator/">Pricing</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>Candle batch calculator</h1>
+  <p class="lead">Work out the total wax and fragrance oil for a batch, or find how many candles the wax you have will make.</p>
+
+  <form class="calc" id="f" novalidate>
+    <div class="seg" role="radiogroup" aria-label="What do you want to find?">
+      <label><input type="radio" name="mode" value="plan" checked><span>Wax for N candles</span></label>
+      <label><input type="radio" name="mode" value="yield"><span>Candles from my wax</span></label>
+    </div>
+
+    <div class="grid">
+      <div class="field" id="count-field">
+        <label for="count">Number of candles</label>
+        <input type="number" id="count" value="24" min="1" step="1" inputmode="numeric">
+      </div>
+      <div class="field" id="have-field" hidden>
+        <label for="have">Wax you have</label>
+        <div class="inrow">
+          <input type="number" id="have" value="10" min="0" step="any" inputmode="decimal">
+          <select id="haveUnit" aria-label="Wax unit">
+            <option value="lb" selected>lb</option>
+            <option value="kg">kg</option>
+            <option value="oz">oz</option>
+            <option value="g">g</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fill">Fill weight per candle (wax + oil)</label>
+        <div class="inrow">
+          <input type="number" id="fill" value="7.2" min="0" step="any" inputmode="decimal">
+          <select id="fillUnit" aria-label="Fill weight unit">
+            <option value="oz" selected>oz</option>
+            <option value="g">g</option>
+          </select>
+        </div>
+        <span class="hint">Don't know it? Use the <a href="/wax-calculator/">wax calculator</a>. An 8 fl oz jar takes about 7.2 oz.</span>
+      </div>
+      <div class="field">
+        <label for="pct">Fragrance load (% of wax)</label>
+        <input type="number" id="pct" value="8" min="0" max="15" step="0.5" inputmode="decimal">
+      </div>
+      <div class="field" id="extra-field">
+        <label for="extra">Extra for spills &amp; top-ups (%)</label>
+        <input type="number" id="extra" value="5" min="0" max="50" step="1" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="system">Show results in</label>
+        <select id="system">
+          <option value="imperial">Ounces / pounds</option>
+          <option value="metric">Grams / kilograms</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="results" aria-live="polite" id="plan-results">
+      <div class="result"><div class="k">Wax to melt</div><div class="v" id="waxT">–</div><div class="s" id="waxT-sub"></div></div>
+      <div class="result"><div class="k">Fragrance oil</div><div class="v" id="oilT">–</div><div class="s" id="oilT-sub"></div></div>
+      <div class="result"><div class="k">Total pour</div><div class="v" id="pourT">–</div><div class="s" id="pourT-sub"></div></div>
+    </div>
+    <div class="results" aria-live="polite" id="yield-results" hidden>
+      <div class="result"><div class="k">Candles you can make</div><div class="v" id="nCandles">–</div></div>
+      <div class="result"><div class="k">Fragrance oil needed</div><div class="v" id="oilY">–</div><div class="s" id="oilY-sub"></div></div>
+      <div class="result"><div class="k">Wax left over</div><div class="v" id="left">–</div><div class="s" id="left-sub"></div></div>
+    </div>
+  </form>
+
+  <h2>How it works</h2>
+  <p>Each candle's fill weight is split into wax and fragrance oil using your fragrance load, then multiplied by the number of candles.</p>
+  <p class="formula">wax per candle = fill weight ÷ (1 + load %)<br>oil per candle = wax per candle × load %<br>batch wax = wax per candle × candles × (1 + extra %)</p>
+  <p>In "candles from my wax" mode, the calculator divides the wax you have by the wax each candle needs and rounds down.</p>
+
+  <h2>Examples</h2>
+  <p>These assume 8 fl oz jars filled to the brim (about 7.2 oz of fill each) at an 8% fragrance load. Filling below the rim stretches your wax further.</p>
+  <table>
+    <thead><tr><th>Wax</th><th>8 oz candles</th><th>Fragrance oil</th></tr></thead>
+    <tbody>
+      <tr><td>1 lb (16 oz)</td><td>2</td><td>about 1.1 oz</td></tr>
+      <tr><td>10 lb</td><td>24</td><td>about 12.8 oz</td></tr>
+      <tr><td>50 lb box</td><td>120</td><td>about 63.8 oz (4 lb)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Batch tips</h2>
+  <ul>
+    <li><strong>Pour in batches your pitcher can handle.</strong> A pour pot that's too full cools unevenly and is hard to pour cleanly.</li>
+    <li><strong>Keep a log.</strong> Note the wax, fragrance, load %, pour temperature and wick for every batch so you can repeat what works.</li>
+    <li><strong>Test before you scale.</strong> Burn-test a few candles from a new recipe before making dozens.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <details><summary>How many candles does a 10 lb bag of wax make?</summary><p>About 24 candles in 8 fl oz jars filled to the brim at an 8% fragrance load. Smaller jars or a lower fill line give you more.</p></details>
+  <details><summary>How much fragrance oil for a 10 lb batch?</summary><p>At 8% of the wax weight, 10 lb (160 oz) of wax takes 12.8 oz of fragrance oil. At 10%, it takes 16 oz.</p></details>
+
+  <p>Next: <a href="/candle-pricing-calculator/">price your candles</a>.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <a href="/about/">About</a><a href="/privacy/">Privacy</a>
+  <p>&copy; <span id="year"></span> Candle Maker Calculators. Results are estimates; test before you pour a full batch.</p>
+</div></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  CC.bind('f', function () {
+    var plan = CC.radio('mode') === 'plan';
+    CC.el('count-field').hidden = !plan;
+    CC.el('extra-field').hidden = !plan;
+    CC.el('have-field').hidden = plan;
+    CC.el('plan-results').hidden = !plan;
+    CC.el('yield-results').hidden = plan;
+
+    var sys = CC.val('system');
+    var fill = CC.toG(CC.num('fill'), CC.val('fillUnit'));
+    var p = (CC.num('pct') || 0) / 100;
+    var waxEach = fill / (1 + p);
+
+    if (plan) {
+      var n = Math.max(1, Math.round(CC.num('count') || 1));
+      var extra = 1 + (CC.num('extra') || 0) / 100;
+      var ok = fill > 0;
+      var wax = waxEach * n * extra;
+      CC.setMass('waxT', ok ? wax : NaN, sys);
+      CC.setMass('oilT', ok ? wax * p : NaN, sys);
+      CC.setMass('pourT', ok ? wax * (1 + p) : NaN, sys);
+    } else {
+      var have = CC.toG(CC.num('have'), CC.val('haveUnit'));
+      var ok2 = have > 0 && fill > 0;
+      var candles = ok2 ? Math.floor(have / waxEach + 1e-9) : NaN;
+      CC.set('nCandles', ok2 ? String(candles) : '–');
+      CC.setMass('oilY', ok2 ? candles * waxEach * p : NaN, sys);
+      CC.setMass('left', ok2 ? have - candles * waxEach : NaN, sys);
+    }
+  });
+});
+</script>
+</body>
+</html>

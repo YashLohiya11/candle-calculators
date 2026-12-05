@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candle Pricing Calculator: Cost, Wholesale &amp; Retail Price</title>
+<meta name="description" content="Free candle pricing calculator. Add up wax, fragrance, jar, wick, packaging and labor to get your cost per candle, wholesale and retail prices, and profit after fees.">
+<link rel="canonical" href="https://example.com/candle-pricing-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">Candle Maker <span>Calculators</span></a>
+  <nav class="main">
+    <a href="/wax-calculator/">Wax</a>
+    <a href="/fragrance-load-calculator/">Fragrance</a>
+    <a href="/batch-calculator/">Batch</a>
+    <a href="/candle-pricing-calculator/" aria-current="page">Pricing</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>Candle pricing calculator</h1>
+  <p class="lead">Find what one candle really costs you, then get wholesale and retail prices and your profit after selling fees.</p>
+
+  <form class="calc" id="f" novalidate>
+    <div class="grid">
+      <div class="field">
+        <label for="cur">Currency</label>
+        <select id="cur">
+          <option value="$" selected>$</option>
+          <option value="£">£</option>
+          <option value="€">€</option>
+          <option value="₹">₹</option>
+        </select>
+      </div>
+    </div>
+
+    <h3>Wax</h3>
+    <div class="grid">
+      <div class="field">
+        <label for="waxPrice">Wax price</label>
+        <div class="inrow">
+          <input type="number" id="waxPrice" value="3" min="0" step="any" inputmode="decimal">
+          <select id="waxPriceUnit" aria-label="Wax price per">
+            <option value="lb" selected>per lb</option>
+            <option value="kg">per kg</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="waxAmt">Wax per candle</label>
+        <div class="inrow">
+          <input type="number" id="waxAmt" value="6.6" min="0" step="any" inputmode="decimal">
+          <select id="waxAmtUnit" aria-label="Wax amount unit">
+            <option value="oz" selected>oz</option>
+            <option value="g">g</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <h3>Fragrance oil</h3>
+    <div class="grid">
+      <div class="field">
+        <label for="foPrice">Bottle price</label>
+        <input type="number" id="foPrice" value="25" min="0" step="any" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="foSize">Bottle size (by weight)</label>
+        <div class="inrow">
+          <input type="number" id="foSize" value="16" min="0" step="any" inputmode="decimal">
+          <select id="foSizeUnit" aria-label="Bottle size unit">
+            <option value="oz" selected>oz</option>
+            <option value="lb">lb</option>
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="foAmt">Oil per candle</label>
+        <div class="inrow">
+          <input type="number" id="foAmt" value="0.53" min="0" step="any" inputmode="decimal">
+          <select id="foAmtUnit" aria-label="Oil amount unit">
+            <option value="oz" selected>oz</option>
+            <option value="g">g</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <h3>Other costs per candle</h3>
+    <div class="grid">
+      <div class="field"><label for="jar">Container / jar</label><input type="number" id="jar" value="1.50" min="0" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="wick">Wick(s)</label><input type="number" id="wick" value="0.15" min="0" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="pack">Label, lid &amp; packaging</label><input type="number" id="pack" value="0.75" min="0" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="other">Anything else (dye, warning sticker…)</label><input type="number" id="other" value="0" min="0" step="any" inputmode="decimal"></div>
+    </div>
+
+    <h3>Labor &amp; overhead</h3>
+    <div class="grid">
+      <div class="field"><label for="mins">Minutes of work per candle</label><input type="number" id="mins" value="10" min="0" step="any" inputmode="decimal"><span class="hint">Batch time ÷ number of candles.</span></div>
+      <div class="field"><label for="rate">Your hourly rate</label><input type="number" id="rate" value="15" min="0" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="overhead">Overhead (%)</label><input type="number" id="overhead" value="10" min="0" step="any" inputmode="decimal"><span class="hint">Equipment, utilities, test candles, waste.</span></div>
+    </div>
+
+    <h3>Pricing</h3>
+    <div class="grid">
+      <div class="field"><label for="wsMult">Wholesale = cost ×</label><input type="number" id="wsMult" value="2" min="1" step="0.1" inputmode="decimal"></div>
+      <div class="field"><label for="rtMult">Retail = wholesale ×</label><input type="number" id="rtMult" value="2" min="1" step="0.1" inputmode="decimal"></div>
+      <div class="field"><label for="feePct">Selling fees on retail (%)</label><input type="number" id="feePct" value="10" min="0" max="80" step="any" inputmode="decimal"><span class="hint">Marketplace and payment fees. Check your platform's current rates.</span></div>
+      <div class="field"><label for="feeFixed">Fixed fee per sale</label><input type="number" id="feeFixed" value="0.30" min="0" step="any" inputmode="decimal"></div>
+    </div>
+
+    <div class="results" aria-live="polite">
+      <div class="result"><div class="k">Materials</div><div class="v" id="mat">–</div><div class="s" id="matBreak"></div></div>
+      <div class="result"><div class="k">True cost per candle</div><div class="v" id="cost">–</div><div class="s">materials + labor + overhead</div></div>
+      <div class="result"><div class="k">Wholesale price</div><div class="v" id="ws">–</div><div class="s" id="wsProfit"></div></div>
+      <div class="result"><div class="k">Retail price</div><div class="v" id="rt">–</div><div class="s" id="rtProfit"></div></div>
+    </div>
+    <p class="warn" id="loss" hidden>At this retail price, fees and costs are higher than the price. You'd lose money on each sale. Raise the price or cut costs.</p>
+  </form>
+
+  <h2>How candle pricing works</h2>
+  <p>Many makers price too low because they count only wax and fragrance. A real cost per candle includes the container, wick, label, packaging, your time and a share of overhead.</p>
+  <p class="formula">true cost = (materials + labor) × (1 + overhead %)<br>wholesale = true cost × 2<br>retail = wholesale × 2</p>
+  <p>The "cost × 2, then × 2 again" rule is a common starting point. Stores that buy wholesale need room to mark the candle up, and your retail price should match what you charge stores so you don't undercut them.</p>
+
+  <h2>Tips for pricing candles</h2>
+  <ul>
+    <li><strong>Pay yourself.</strong> If your price only works with labor at zero, it won't hold up when you sell more.</li>
+    <li><strong>Count the fees.</strong> Marketplaces and card processors take a percentage and often a fixed amount per sale. On cheap candles the fixed fee hurts most.</li>
+    <li><strong>Look at the market, then decide.</strong> Check what similar candles sell for. If your cost-based price is far below them, you can probably charge more.</li>
+    <li><strong>Recheck when supplies change.</strong> Update your numbers whenever wax, fragrance or jar prices go up.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <details><summary>What's a typical cost to make one candle?</summary><p>It varies a lot with the jar and the fragrance. Container, fragrance oil and packaging often cost more than the wax. Enter your own supplier prices above for an accurate number.</p></details>
+  <details><summary>Should shipping be part of the price?</summary><p>Only if you offer free shipping. Then add your average shipping cost per candle to "anything else". Otherwise charge shipping separately.</p></details>
+
+  <p>Need the amounts first? Use the <a href="/wax-calculator/">wax calculator</a> and <a href="/fragrance-load-calculator/">fragrance load calculator</a>.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <a href="/about/">About</a><a href="/privacy/">Privacy</a>
+  <p>&copy; <span id="year"></span> Candle Maker Calculators. Results are estimates; test before you pour a full batch.</p>
+</div></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function n(id) { var v = CC.num(id); return isFinite(v) && v > 0 ? v : 0; }
+  CC.bind('f', function () {
+    var c = CC.val('cur');
+    var waxCost = n('waxPrice') / CC.MASS[CC.val('waxPriceUnit')] * CC.toG(n('waxAmt'), CC.val('waxAmtUnit'));
+    var bottleG = CC.toG(n('foSize'), CC.val('foSizeUnit'));
+    var foCost = bottleG > 0 ? n('foPrice') / bottleG * CC.toG(n('foAmt'), CC.val('foAmtUnit')) : 0;
+    var rest = n('jar') + n('wick') + n('pack') + n('other');
+    var materials = waxCost + foCost + rest;
+    var labor = n('mins') / 60 * n('rate');
+    var cost = (materials + labor) * (1 + n('overhead') / 100);
+    var ws = cost * (CC.num('wsMult') || 1);
+    var rt = ws * (CC.num('rtMult') || 1);
+    var fees = rt * n('feePct') / 100 + n('feeFixed');
+    var rtProfit = rt - fees - cost;
+
+    CC.set('mat', CC.money(materials, c));
+    CC.set('matBreak', 'wax ' + CC.money(waxCost, c) + ' · oil ' + CC.money(foCost, c) + ' · other ' + CC.money(rest, c));
+    CC.set('cost', CC.money(cost, c));
+    CC.set('ws', CC.money(ws, c));
+    CC.set('wsProfit', 'profit ' + CC.money(ws - cost, c) + ' per candle');
+    CC.set('rt', CC.money(rt, c));
+    CC.set('rtProfit', 'profit ' + CC.money(rtProfit, c) + ' after ' + CC.money(fees, c) + ' fees' +
+      (rt > 0 ? ' (' + CC.round(rtProfit / rt * 100, 0) + '% margin)' : ''));
+    CC.el('loss').hidden = !(rtProfit < 0 && cost > 0);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candle Wax Calculator: How Much Wax for a Jar or Tin?</title>
+<meta name="description" content="Free candle wax calculator. Enter your container's volume or water weight to get the wax and fragrance oil it needs, in grams and ounces.">
+<link rel="canonical" href="https://example.com/wax-calculator/">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/">Candle Maker <span>Calculators</span></a>
+  <nav class="main">
+    <a href="/wax-calculator/" aria-current="page">Wax</a>
+    <a href="/fragrance-load-calculator/">Fragrance</a>
+    <a href="/batch-calculator/">Batch</a>
+    <a href="/candle-pricing-calculator/">Pricing</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>Candle wax calculator</h1>
+  <p class="lead">Find out how much wax (and fragrance oil) one container needs. Measure the container by its volume or by the weight of water it holds.</p>
+
+  <form class="calc" id="f" novalidate>
+    <div class="seg" role="radiogroup" aria-label="How did you measure the container?">
+      <label><input type="radio" name="mode" value="vol" checked><span>By volume</span></label>
+      <label><input type="radio" name="mode" value="water"><span>By water weight</span></label>
+    </div>
+
+    <div class="grid">
+      <div class="field" id="vol-field">
+        <label for="vol">Container volume</label>
+        <div class="inrow">
+          <input type="number" id="vol" value="8" min="0" step="any" inputmode="decimal">
+          <select id="volUnit" aria-label="Volume unit">
+            <option value="floz" selected>fl oz (US)</option>
+            <option value="ml">ml</option>
+          </select>
+        </div>
+        <span class="hint">Volume up to where you fill the wax.</span>
+      </div>
+      <div class="field" id="water-field" hidden>
+        <label for="water">Weight of water it holds</label>
+        <div class="inrow">
+          <input type="number" id="water" value="236" min="0" step="any" inputmode="decimal">
+          <select id="waterUnit" aria-label="Water weight unit">
+            <option value="g" selected>g</option>
+            <option value="oz">oz</option>
+          </select>
+        </div>
+        <span class="hint">Fill with water to your wax line, then weigh the water only.</span>
+      </div>
+      <div class="field">
+        <label for="factor">Wax-to-water factor</label>
+        <input type="number" id="factor" value="0.86" min="0.5" max="1.2" step="0.01" inputmode="decimal">
+        <span class="hint">0.86 is the common rule of thumb. Wax is lighter than water.</span>
+      </div>
+      <div class="field">
+        <label for="fo">Fragrance load (% of wax)</label>
+        <input type="number" id="fo" value="8" min="0" max="15" step="0.5" inputmode="decimal">
+        <span class="hint">Set to 0 for unscented candles.</span>
+      </div>
+      <div class="field">
+        <label for="count">Number of candles</label>
+        <input type="number" id="count" value="1" min="1" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="system">Show results in</label>
+        <select id="system">
+          <option value="imperial">Ounces / pounds</option>
+          <option value="metric">Grams / kilograms</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="results" aria-live="polite">
+      <div class="result"><div class="k">Wax per candle</div><div class="v" id="waxEach">–</div><div class="s" id="waxEach-sub"></div></div>
+      <div class="result"><div class="k">Fragrance oil per candle</div><div class="v" id="foEach">–</div><div class="s" id="foEach-sub"></div></div>
+      <div class="result"><div class="k">Total wax</div><div class="v" id="waxTotal">–</div><div class="s" id="waxTotal-sub"></div></div>
+      <div class="result"><div class="k">Total fragrance oil</div><div class="v" id="foTotal">–</div><div class="s" id="foTotal-sub"></div></div>
+    </div>
+    <p class="warn" id="foWarn" hidden>That fragrance load is above 12%. Most waxes hold 6–10%. Check your wax supplier's maximum load before you pour.</p>
+    <p class="note">Weigh wax and fragrance oil on a scale. Ounces here are weight ounces, not fluid ounces.</p>
+  </form>
+
+  <h2>How the calculation works</h2>
+  <p>Melted wax weighs less than the same volume of water, so candle makers weigh the water a container holds and multiply it by about 0.86. That gives the total weight of wax and fragrance oil the container will take.</p>
+  <p class="formula">fill weight = water weight × 0.86<br>wax = fill weight ÷ (1 + fragrance %)<br>fragrance oil = wax × fragrance %</p>
+  <p>If you enter a volume instead, the calculator converts it to water weight first: 1 ml of water weighs 1 g, and 1 US fluid ounce of water weighs about 1.04 oz.</p>
+
+  <h2>Wax needed for common container sizes</h2>
+  <p>Total fill (wax plus fragrance oil) for a container filled to its stated volume, using the 0.86 factor.</p>
+  <table>
+    <thead><tr><th>Container</th><th>Total fill (oz)</th><th>Total fill (g)</th></tr></thead>
+    <tbody>
+      <tr><td>4 fl oz</td><td>3.6 oz</td><td>102 g</td></tr>
+      <tr><td>6 fl oz</td><td>5.4 oz</td><td>153 g</td></tr>
+      <tr><td>8 fl oz</td><td>7.2 oz</td><td>203 g</td></tr>
+      <tr><td>10 fl oz</td><td>9.0 oz</td><td>254 g</td></tr>
+      <tr><td>12 fl oz</td><td>10.8 oz</td><td>305 g</td></tr>
+      <tr><td>16 fl oz</td><td>14.4 oz</td><td>407 g</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Jars are usually sold by their brim-full volume. You'll fill below the rim, so measure to your own fill line for the most accurate number.</p>
+
+  <h2>Tips for accurate results</h2>
+  <ul>
+    <li><strong>Measure with water once.</strong> Put the empty jar on a scale, tare it, fill it with water to where the wax will sit, and note the weight. Use that number for every jar of the same model.</li>
+    <li><strong>Make a little extra.</strong> Add 5–10% to a batch to cover wax left in the pouring pitcher and any top-ups after the first pour.</li>
+    <li><strong>Adjust the factor for your wax.</strong> If your candles come out short or overfilled, nudge the factor up or down and note what works for your wax.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <details><summary>Why not just use the jar's ounce size?</summary><p>An "8 oz" jar holds 8 fluid ounces of volume. Wax is lighter than water, so an 8 fl oz jar takes only about 7.2 oz of wax and oil by weight.</p></details>
+  <details><summary>Is fragrance load a percentage of the wax or of the whole candle?</summary><p>This calculator uses the percentage of the wax weight, which is how most US suppliers state it. The <a href="/fragrance-load-calculator/">fragrance load calculator</a> handles both methods.</p></details>
+  <details><summary>Does this work for beeswax or coconut wax?</summary><p>Yes, as a starting point. Different waxes have slightly different densities, so do one test pour and adjust the factor if needed.</p></details>
+
+  <p>Next: <a href="/batch-calculator/">scale this up to a full batch</a> or <a href="/candle-pricing-calculator/">price your candles</a>.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <a href="/about/">About</a><a href="/privacy/">Privacy</a>
+  <p>&copy; <span id="year"></span> Candle Maker Calculators. Results are estimates; test before you pour a full batch.</p>
+</div></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  CC.bind('f', function () {
+    var mode = CC.radio('mode');
+    CC.el('vol-field').hidden = mode !== 'vol';
+    CC.el('water-field').hidden = mode !== 'water';
+
+    var waterG = mode === 'vol'
+      ? CC.toMl(CC.num('vol'), CC.val('volUnit'))      // 1 ml of water = 1 g
+      : CC.toG(CC.num('water'), CC.val('waterUnit'));
+    var factor = CC.num('factor');
+    var p = (CC.num('fo') || 0) / 100;
+    var count = Math.max(1, Math.round(CC.num('count') || 1));
+    var sys = CC.val('system');
+
+    var fill = waterG * factor;
+    var wax = fill / (1 + p);
+    var oil = wax * p;
+    var ok = waterG > 0 && factor > 0;
+
+    CC.setMass('waxEach', ok ? wax : NaN, sys);
+    CC.setMass('foEach', ok ? oil : NaN, sys);
+    CC.setMass('waxTotal', ok ? wax * count : NaN, sys);
+    CC.setMass('foTotal', ok ? oil * count : NaN, sys);
+    CC.el('foWarn').hidden = !(p > 0.12);
+  });
+});
+</script>
+</body>
+</html>
