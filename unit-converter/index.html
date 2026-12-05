@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candle Making Unit Converter: ml, fl oz, Grams, Ounces, Pounds</title>
+<meta name="description" content="Convert candle making measurements: ml to fluid ounces, grams to ounces and pounds, and container volume to the weight of wax it holds.">
+<link rel="canonical" href="https://yashlohiya11.github.io/candle-calculators/unit-converter/">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Candle Maker <span>Calculators</span></a>
+  <nav class="main">
+    <a href="../wax-calculator/">Wax</a>
+    <a href="../fragrance-load-calculator/">Fragrance</a>
+    <a href="../batch-calculator/">Batch</a>
+    <a href="../candle-pricing-calculator/">Pricing</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>Candle making unit converter</h1>
+  <p class="lead">Convert between the units candle makers mix up most: fluid ounces and ml for jars, and grams, ounces and pounds for wax and oil.</p>
+
+  <h2>Volume (containers)</h2>
+  <form class="calc" id="fv" novalidate>
+    <div class="grid">
+      <div class="field">
+        <label for="v">Amount</label>
+        <div class="inrow">
+          <input type="number" id="v" value="8" min="0" step="any" inputmode="decimal">
+          <select id="vUnit" aria-label="Volume unit">
+            <option value="floz" selected>fl oz (US)</option>
+            <option value="ml">ml</option>
+            <option value="cup">cups (US)</option>
+            <option value="l">liters</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="result"><div class="k">Milliliters</div><div class="v" id="vMl">–</div></div>
+      <div class="result"><div class="k">US fluid ounces</div><div class="v" id="vFl">–</div></div>
+      <div class="result"><div class="k">US cups</div><div class="v" id="vCup">–</div></div>
+      <div class="result"><div class="k">Wax + oil it holds</div><div class="v" id="vWax">–</div><div class="s" id="vWax-sub"></div></div>
+    </div>
+    <p class="note">"Wax + oil it holds" uses the common 0.86 wax-to-water factor. For more options, use the <a href="../wax-calculator/">wax calculator</a>.</p>
+  </form>
+
+  <h2>Weight (wax and fragrance oil)</h2>
+  <form class="calc" id="fw" novalidate>
+    <div class="grid">
+      <div class="field">
+        <label for="w">Amount</label>
+        <div class="inrow">
+          <input type="number" id="w" value="1" min="0" step="any" inputmode="decimal">
+          <select id="wUnit" aria-label="Weight unit">
+            <option value="lb" selected>lb</option>
+            <option value="oz">oz</option>
+            <option value="g">g</option>
+            <option value="kg">kg</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="results" aria-live="polite">
+      <div class="result"><div class="k">Grams</div><div class="v" id="wG">–</div></div>
+      <div class="result"><div class="k">Kilograms</div><div class="v" id="wKg">–</div></div>
+      <div class="result"><div class="k">Ounces</div><div class="v" id="wOz">–</div></div>
+      <div class="result"><div class="k">Pounds</div><div class="v" id="wLb">–</div></div>
+    </div>
+  </form>
+
+  <h2>Fluid ounces vs. ounces</h2>
+  <p>This is the most common mix-up in candle making. A <strong>fluid ounce</strong> measures space, and it's how jars are sold. An <strong>ounce</strong> measures weight, and it's how wax and fragrance oil should be measured. Wax is lighter than water, so an "8 oz" jar holds only about 7.2 oz of wax by weight.</p>
+
+  <h2>Quick reference</h2>
+  <table>
+    <thead><tr><th>From</th><th>Equals</th></tr></thead>
+    <tbody>
+      <tr><td>1 US fl oz</td><td>29.57 ml</td></tr>
+      <tr><td>100 ml</td><td>3.38 US fl oz</td></tr>
+      <tr><td>1 oz (weight)</td><td>28.35 g</td></tr>
+      <tr><td>1 lb</td><td>16 oz = 453.6 g</td></tr>
+      <tr><td>1 kg</td><td>2.2 lb = 35.27 oz</td></tr>
+      <tr><td>100 g</td><td>3.53 oz</td></tr>
+    </tbody>
+  </table>
+  <p class="note">UK recipes sometimes use imperial fluid ounces (28.41 ml), which are slightly smaller than US fluid ounces. This page uses US fluid ounces.</p>
+
+  <p>Next: <a href="../wax-calculator/">work out wax per container</a> or <a href="../fragrance-load-calculator/">add fragrance</a>.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <a href="../">All calculators</a><a href="../about/">About</a><a href="../privacy/">Privacy</a>
+  <p>&copy; <span id="year"></span> Candle Maker Calculators. Results are estimates; test before you pour a full batch.</p>
+</div></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  CC.bind('fv', function () {
+    var ml = CC.toMl(CC.num('v'), CC.val('vUnit'));
+    var ok = ml >= 0;
+    CC.set('vMl', ok ? CC.round(ml, 1) + ' ml' : '–');
+    CC.set('vFl', ok ? CC.round(ml / CC.VOL.floz, 2) + ' fl oz' : '–');
+    CC.set('vCup', ok ? CC.round(ml / CC.VOL.cup, 2) + ' cups' : '–');
+    CC.setMass('vWax', ok ? ml * 0.86 : NaN, 'imperial');
+  });
+  CC.bind('fw', function () {
+    var g = CC.toG(CC.num('w'), CC.val('wUnit'));
+    var ok = g >= 0;
+    CC.set('wG', ok ? CC.round(g, 1) + ' g' : '–');
+    CC.set('wKg', ok ? CC.round(g / 1000, 3) + ' kg' : '–');
+    CC.set('wOz', ok ? CC.round(g / CC.MASS.oz, 2) + ' oz' : '–');
+    CC.set('wLb', ok ? CC.round(g / CC.MASS.lb, 3) + ' lb' : '–');
+  });
+});
+</script>
+</body>
+</html>

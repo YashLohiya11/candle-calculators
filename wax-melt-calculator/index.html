@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wax Melt Calculator: Wax &amp; Fragrance for Clamshells and Molds</title>
+<meta name="description" content="Free wax melt calculator. Enter your clamshell or mold cavity size and how many you're making to get the wax and fragrance oil you need, in grams and ounces.">
+<link rel="canonical" href="https://yashlohiya11.github.io/candle-calculators/wax-melt-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Candle Maker <span>Calculators</span></a>
+  <nav class="main">
+    <a href="../wax-calculator/">Wax</a>
+    <a href="../fragrance-load-calculator/">Fragrance</a>
+    <a href="../batch-calculator/">Batch</a>
+    <a href="../candle-pricing-calculator/">Pricing</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>Wax melt calculator</h1>
+  <p class="lead">Work out how much wax and fragrance oil you need for a batch of wax melts, whether you pour into clamshells or silicone molds.</p>
+
+  <form class="calc" id="f" novalidate>
+    <div class="grid">
+      <div class="field">
+        <label for="cav">Volume of one cavity</label>
+        <div class="inrow">
+          <input type="number" id="cav" value="15" min="0" step="any" inputmode="decimal">
+          <select id="cavUnit" aria-label="Cavity volume unit">
+            <option value="ml" selected>ml</option>
+            <option value="floz">fl oz (US)</option>
+          </select>
+        </div>
+        <span class="hint">Fill one cavity with water and measure it, or check the seller's listing.</span>
+      </div>
+      <div class="field">
+        <label for="per">Cavities per clamshell or mold</label>
+        <input type="number" id="per" value="6" min="1" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="count">Number of clamshells or molds</label>
+        <input type="number" id="count" value="10" min="1" step="1" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label for="pct">Fragrance load (% of wax)</label>
+        <input type="number" id="pct" value="10" min="0" max="15" step="0.5" inputmode="decimal">
+        <span class="hint">Stay within your wax's rated maximum.</span>
+      </div>
+      <div class="field">
+        <label for="factor">Wax-to-water factor</label>
+        <input type="number" id="factor" value="0.86" min="0.5" max="1.2" step="0.01" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="extra">Extra for spills (%)</label>
+        <input type="number" id="extra" value="5" min="0" max="50" step="1" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="system">Show results in</label>
+        <select id="system">
+          <option value="imperial">Ounces / pounds</option>
+          <option value="metric">Grams / kilograms</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="results" aria-live="polite">
+      <div class="result"><div class="k">Wax to melt</div><div class="v" id="wax">–</div><div class="s" id="wax-sub"></div></div>
+      <div class="result"><div class="k">Fragrance oil</div><div class="v" id="oil">–</div><div class="s" id="oil-sub"></div></div>
+      <div class="result"><div class="k">Fill per clamshell</div><div class="v" id="each">–</div><div class="s" id="each-sub"></div></div>
+      <div class="result"><div class="k">Total cavities</div><div class="v" id="cavs">–</div></div>
+    </div>
+    <p class="warn" id="warn" hidden>That load is above 12% of the wax. Too much oil can make melts sweat or leave oily spots. Check your wax supplier's maximum load.</p>
+  </form>
+
+  <h2>How it works</h2>
+  <p>The calculator turns the volume of all your cavities into a weight using the wax-to-water factor, splits it into wax and fragrance oil, and adds a little extra for what stays in the pouring pitcher.</p>
+  <p class="formula">fill weight = cavity volume × cavities × 0.86 (1 ml of water = 1 g)<br>wax = fill weight ÷ (1 + load %) × (1 + extra %)<br>fragrance oil = wax × load %</p>
+
+  <h2>Tips for wax melts</h2>
+  <ul>
+    <li><strong>Use a wax made for melts.</strong> A slightly harder wax releases from molds more cleanly and holds its shape in a clamshell.</li>
+    <li><strong>Fragrance load still has a limit.</strong> Melts often use a load near the top of the wax's range because there's no wick to worry about. Going over the rated maximum doesn't make them stronger. The extra oil tends to seep out.</li>
+    <li><strong>Pour at a moderate temperature.</strong> Very hot wax can warp thin plastic clamshells. Your wax's data sheet lists a pour temperature.</li>
+    <li><strong>Label for safety.</strong> Melts can look like sweets. Clear labels and a "not food" warning help keep them away from children and pets.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <details><summary>How much wax does one clamshell take?</summary><p>A typical 6-cavity clamshell holds about 2.5–3 oz (70–85 g) of wax and oil in total, but sizes vary a lot. Measure one cavity with water for an exact number.</p></details>
+  <details><summary>How many clamshells does 1 lb of wax make?</summary><p>With 15 ml cavities, 6 per clamshell, and a 10% load, each clamshell takes about 2.5 oz of wax, so 1 lb makes about 6 clamshells.</p></details>
+
+  <p>Also useful: the <a href="../fragrance-load-calculator/">fragrance load calculator</a> and the <a href="../candle-pricing-calculator/">pricing calculator</a> (it works for melts too).</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <a href="../">All calculators</a><a href="../about/">About</a><a href="../privacy/">Privacy</a>
+  <p>&copy; <span id="year"></span> Candle Maker Calculators. Results are estimates; test before you pour a full batch.</p>
+</div></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  CC.bind('f', function () {
+    var sys = CC.val('system');
+    var cavMl = CC.toMl(CC.num('cav'), CC.val('cavUnit'));
+    var per = Math.max(1, Math.round(CC.num('per') || 1));
+    var count = Math.max(1, Math.round(CC.num('count') || 1));
+    var p = (CC.num('pct') || 0) / 100;
+    var extra = 1 + (CC.num('extra') || 0) / 100;
+    var factor = CC.num('factor');
+    var ok = cavMl > 0 && factor > 0;
+
+    var eachFill = cavMl * per * factor;
+    var wax = eachFill * count / (1 + p) * extra;
+    CC.setMass('wax', ok ? wax : NaN, sys);
+    CC.setMass('oil', ok ? wax * p : NaN, sys);
+    CC.setMass('each', ok ? eachFill : NaN, sys);
+    CC.set('cavs', String(per * count));
+    CC.el('warn').hidden = !(p > 0.12);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reed Diffuser Calculator: Fragrance Oil to Base Ratio</title>
+<meta name="description" content="Free reed diffuser calculator. Get how much fragrance oil and diffuser base to mix for any bottle size and fragrance strength, in ml and fluid ounces.">
+<link rel="canonical" href="https://yashlohiya11.github.io/candle-calculators/reed-diffuser-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Candle Maker <span>Calculators</span></a>
+  <nav class="main">
+    <a href="../wax-calculator/">Wax</a>
+    <a href="../fragrance-load-calculator/">Fragrance</a>
+    <a href="../batch-calculator/">Batch</a>
+    <a href="../candle-pricing-calculator/">Pricing</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>Reed diffuser calculator</h1>
+  <p class="lead">Find how much fragrance oil and diffuser base to mix for your bottles, at the strength you want.</p>
+
+  <form class="calc" id="f" novalidate>
+    <div class="grid">
+      <div class="field">
+        <label for="vol">Liquid per bottle</label>
+        <div class="inrow">
+          <input type="number" id="vol" value="100" min="0" step="any" inputmode="decimal">
+          <select id="volUnit" aria-label="Volume unit">
+            <option value="ml" selected>ml</option>
+            <option value="floz">fl oz (US)</option>
+          </select>
+        </div>
+        <span class="hint">How much liquid goes in, not the bottle's brim size.</span>
+      </div>
+      <div class="field">
+        <label for="pct">Fragrance strength (% of the mix)</label>
+        <input type="number" id="pct" value="25" min="1" max="50" step="1" inputmode="decimal">
+        <span class="hint">Many recipes use 20–30%. Follow your base supplier's guidance.</span>
+      </div>
+      <div class="field">
+        <label for="count">Number of bottles</label>
+        <input type="number" id="count" value="1" min="1" step="1" inputmode="numeric">
+      </div>
+    </div>
+
+    <div class="results" aria-live="polite">
+      <div class="result"><div class="k">Fragrance oil per bottle</div><div class="v" id="oilEach">–</div><div class="s" id="oilEach-sub"></div></div>
+      <div class="result"><div class="k">Diffuser base per bottle</div><div class="v" id="baseEach">–</div><div class="s" id="baseEach-sub"></div></div>
+      <div class="result"><div class="k">Total fragrance oil</div><div class="v" id="oilTotal">–</div><div class="s" id="oilTotal-sub"></div></div>
+      <div class="result"><div class="k">Total diffuser base</div><div class="v" id="baseTotal">–</div><div class="s" id="baseTotal-sub"></div></div>
+    </div>
+    <p class="note">These amounts are by volume. Measure with a graduated cylinder or syringe, or weigh them if your supplier gives densities.</p>
+  </form>
+
+  <h2>How it works</h2>
+  <p>Reed diffuser strength is the share of fragrance oil in the finished mix. The rest is diffuser base, which thins the oil so it can travel up the reeds.</p>
+  <p class="formula">fragrance oil = liquid per bottle × strength %<br>diffuser base = liquid per bottle − fragrance oil<br>example: 100 ml at 25% = 25 ml oil + 75 ml base</p>
+
+  <h2>Tips for reed diffusers</h2>
+  <ul>
+    <li><strong>Use a proper diffuser base.</strong> Plain fragrance oil is too thick to climb the reeds, and water doesn't mix with it.</li>
+    <li><strong>Choose a narrow-necked bottle.</strong> A small opening slows evaporation so the diffuser lasts longer.</li>
+    <li><strong>Flip the reeds.</strong> Turning them over every week or so refreshes the scent. More reeds give a stronger scent but use the liquid faster.</li>
+    <li><strong>Keep it away from flames and surfaces.</strong> Diffuser liquids can be flammable and can mark wood or plastic. Check your base's safety data sheet.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <details><summary>How much fragrance oil for a 100 ml reed diffuser?</summary><p>At 20%, 20 ml of oil and 80 ml of base. At 25%, 25 ml and 75 ml. At 30%, 30 ml and 70 ml.</p></details>
+  <details><summary>How much fragrance oil for a 4 oz reed diffuser?</summary><p>4 US fl oz is about 118 ml. At 25%, that's 1 fl oz (about 30 ml) of oil and 3 fl oz (about 89 ml) of base.</p></details>
+
+  <p>Selling diffusers? The <a href="../candle-pricing-calculator/">pricing calculator</a> works for them too: enter the bottle as the container.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <a href="../">All calculators</a><a href="../about/">About</a><a href="../privacy/">Privacy</a>
+  <p>&copy; <span id="year"></span> Candle Maker Calculators. Results are estimates; test before you make a full batch.</p>
+</div></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function vol(ml) {
+    if (!isFinite(ml)) return { main: '–', sub: '' };
+    var fl = ml / CC.VOL.floz;
+    return { main: CC.round(ml, 1) + ' ml', sub: CC.round(fl, 2) + ' fl oz' };
+  }
+  function show(id, ml) { var v = vol(ml); CC.set(id, v.main); CC.set(id + '-sub', v.sub); }
+  CC.bind('f', function () {
+    var ml = CC.toMl(CC.num('vol'), CC.val('volUnit'));
+    var p = (CC.num('pct') || 0) / 100;
+    var n = Math.max(1, Math.round(CC.num('count') || 1));
+    var ok = ml > 0 && p > 0 && p < 1;
+    var oil = ok ? ml * p : NaN, base = ok ? ml - oil : NaN;
+    show('oilEach', oil); show('baseEach', base);
+    show('oilTotal', oil * n); show('baseTotal', base * n);
+  });
+});
+</script>
+</body>
+</html>
