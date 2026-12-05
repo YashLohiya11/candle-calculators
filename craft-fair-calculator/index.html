@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Craft Fair Break-Even Calculator for Candle Sellers</title>
+<meta name="description" content="Find how many candles you need to sell at a craft fair or market to cover the booth fee and costs, and what you'll make if you sell more.">
+<link rel="canonical" href="https://yashlohiya11.github.io/candle-calculators/craft-fair-calculator/">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Candle Maker <span>Calculators</span></a>
+  <nav class="main">
+    <a href="../wax-calculator/">Wax</a>
+    <a href="../fragrance-load-calculator/">Fragrance</a>
+    <a href="../batch-calculator/">Batch</a>
+    <a href="../candle-pricing-calculator/">Pricing</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>Craft fair break-even calculator</h1>
+  <p class="lead">Before you book a market stall, see how many candles you need to sell just to cover your costs, and what you'll take home if the day goes well.</p>
+
+  <form class="calc" id="f" novalidate>
+    <div class="grid">
+      <div class="field">
+        <label for="cur">Currency</label>
+        <select id="cur"><option value="$" selected>$</option><option value="£">£</option><option value="€">€</option><option value="₹">₹</option></select>
+      </div>
+    </div>
+    <h3>The event</h3>
+    <div class="grid">
+      <div class="field"><label for="booth">Booth or stall fee</label><input type="number" id="booth" value="75" min="0" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="travel">Travel and parking</label><input type="number" id="travel" value="20" min="0" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="other">Other event costs</label><input type="number" id="other" value="15" min="0" step="any" inputmode="decimal"><span class="hint">Bags, signs, food on the day.</span></div>
+    </div>
+    <h3>Each candle</h3>
+    <div class="grid">
+      <div class="field"><label for="price">Selling price</label><input type="number" id="price" value="24" min="0" step="any" inputmode="decimal"></div>
+      <div class="field"><label for="cost">Cost to make</label><input type="number" id="cost" value="7.66" min="0" step="any" inputmode="decimal"><span class="hint">Get it from the <a href="../candle-pricing-calculator/">pricing calculator</a>.</span></div>
+      <div class="field"><label for="card">Card payment fee (%)</label><input type="number" id="card" value="2.6" min="0" max="20" step="any" inputmode="decimal"><span class="hint">Your card reader's rate. Use 0 for cash.</span></div>
+      <div class="field"><label for="cardShare">Share paid by card (%)</label><input type="number" id="cardShare" value="70" min="0" max="100" step="1" inputmode="decimal"></div>
+    </div>
+    <h3>Your estimate</h3>
+    <div class="grid">
+      <div class="field"><label for="expect">Candles you expect to sell</label><input type="number" id="expect" value="20" min="0" step="1" inputmode="numeric"></div>
+    </div>
+
+    <div class="results" aria-live="polite">
+      <div class="result"><div class="k">Candles to break even</div><div class="v" id="be">–</div><div class="s" id="beNote"></div></div>
+      <div class="result"><div class="k">Profit per candle sold</div><div class="v" id="unit">–</div><div class="s">after making cost and card fees</div></div>
+      <div class="result"><div class="k">Event costs</div><div class="v" id="fixed">–</div></div>
+      <div class="result"><div class="k">Profit at your estimate</div><div class="v" id="profit">–</div><div class="s" id="sales"></div></div>
+    </div>
+    <p class="warn" id="neg" hidden>Each sale loses money at this price. Raise the price or lower the cost before booking the event.</p>
+  </form>
+
+  <h2>How it works</h2>
+  <p class="formula">profit per candle = price − cost to make − card fee<br>card fee = price × fee % × share paid by card<br>candles to break even = event costs ÷ profit per candle (rounded up)</p>
+  <p>The making cost counts every candle you sell, not every candle you bring. Unsold candles aren't a loss on the day. They go back into stock for the next sale.</p>
+
+  <h2>Is the event worth it?</h2>
+  <ul>
+    <li><strong>Compare break-even with what's realistic.</strong> Ask other sellers or the organiser how busy the event usually is. If break-even needs a sale every ten minutes all day, it's a risky booking.</li>
+    <li><strong>Count your time.</strong> Profit here doesn't include the hours you spend at the stall and setting up. Divide profit by those hours to see what you earn per hour.</li>
+    <li><strong>Offer a bundle.</strong> A two-candle or gift-set price raises how much each customer spends and gets you past break-even faster.</li>
+    <li><strong>Bring enough stock.</strong> Plan for two to three times your break-even number so you don't sell out on a good day.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <details><summary>Should I include the making cost of candles I don't sell?</summary><p>No. Unsold candles keep their value as stock. Only the candles you actually sell use up their making cost on the day.</p></details>
+  <details><summary>What about sales tax?</summary><p>Rules depend on where you sell. If you collect sales tax on top of your price, leave it out here. If your price includes tax, lower the selling price by the tax amount for an accurate profit.</p></details>
+
+  <p>Also useful: the <a href="../candle-pricing-calculator/">candle pricing calculator</a> and the <a href="../batch-calculator/">batch calculator</a> to plan your stock.</p>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <a href="../">All calculators</a><a href="../about/">About</a><a href="../privacy/">Privacy</a>
+  <p>&copy; <span id="year"></span> Candle Maker Calculators. Results are estimates; test before you pour a full batch.</p>
+</div></footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  function n(id) { var v = CC.num(id); return isFinite(v) && v > 0 ? v : 0; }
+  CC.bind('f', function () {
+    var c = CC.val('cur');
+    var fixed = n('booth') + n('travel') + n('other');
+    var price = n('price');
+    var fee = price * n('card') / 100 * Math.min(100, n('cardShare')) / 100;
+    var unit = price - n('cost') - fee;
+    var expect = Math.round(n('expect'));
+
+    CC.set('fixed', CC.money(fixed, c));
+    CC.set('unit', CC.money(unit, c));
+    if (unit > 0) {
+      var be = Math.ceil(fixed / unit - 1e-9);
+      CC.set('be', String(be));
+      CC.set('beNote', be === 1 ? 'candle' : 'candles, ' + CC.money(be * price, c) + ' in sales');
+    } else {
+      CC.set('be', '–'); CC.set('beNote', '');
+    }
+    CC.set('profit', CC.money(expect * unit - fixed, c));
+    CC.set('sales', expect + ' sold = ' + CC.money(expect * price, c) + ' in sales');
+    CC.el('neg').hidden = !(unit <= 0 && price > 0);
+  });
+});
+</script>
+</body>
+</html>
