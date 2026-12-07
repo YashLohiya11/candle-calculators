@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Many Candles Does 10 lb of Wax Make? (Chart &amp; Calculator)</title>
+<meta name="description" content="A 10 lb bag of wax makes about 24 candles in 8 oz jars, 16 in 12 oz jars or 48 in 4 oz jars. Chart for 1 to 50 lb of wax, plus a calculator for your own jar size.">
+<link rel="canonical" href="https://yashlohiya11.github.io/candle-calculators/how-many-candles-from-10-lb-wax/">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/app.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../">Candle Maker <span>Calculators</span></a>
+  <nav class="main">
+    <a href="../wax-calculator/">Wax</a>
+    <a href="../fragrance-load-calculator/">Fragrance</a>
+    <a href="../batch-calculator/">Batch</a>
+    <a href="../candle-pricing-calculator/">Pricing</a>
+  </nav>
+</div></header>
+
+<main><div class="wrap">
+  <h1>How many candles does 10 lb of wax make?</h1>
+  <p class="lead">A 10 lb bag of wax makes about <strong>24 candles in 8 oz jars</strong>, 16 in 12 oz jars, or 48 in 4 oz jars, filled to the brim with an 8% fragrance load. You'll also need <strong>12.8 oz (363 g) of fragrance oil</strong>.</p>
+
+  <form class="calc" id="f" novalidate>
+    <div class="grid">
+      <div class="field">
+        <label for="wax">Wax you have</label>
+        <div class="inrow">
+          <input type="number" id="wax" value="10" min="0" step="any" inputmode="decimal">
+          <select id="waxUnit" aria-label="Wax weight unit">
+            <option value="lb" selected>lb</option>
+            <option value="kg">kg</option>
+            <option value="oz">oz</option>
+            <option value="g">g</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="jar">Jar size (to your fill line)</label>
+        <div class="inrow">
+          <input type="number" id="jar" value="8" min="0" step="any" inputmode="decimal">
+          <select id="jarUnit" aria-label="Jar volume unit">
+            <option value="floz" selected>fl oz (US)</option>
+            <option value="ml">ml</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="pct">Fragrance load (% of wax)</label>
+        <input type="number" id="pct" value="8" min="0" max="15" step="0.5" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="factor">Wax-to-water factor</label>
+        <input type="number" id="factor" value="0.86" min="0.5" max="1.2" step="0.01" inputmode="decimal">
+        <span class="hint">0.86 is the common rule of thumb.</span>
+      </div>
+      <div class="field">
+        <label for="system">Show results in</label>
+        <select id="system">
+          <option value="imperial">Ounces / pounds</option>
+          <option value="metric">Grams / kilograms</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="results" aria-live="polite">
+      <div class="result"><div class="k">Full candles</div><div class="v" id="count">–</div></div>
+      <div class="result"><div class="k">Fragrance oil needed</div><div class="v" id="oil">–</div><div class="s" id="oil-sub"></div></div>
+      <div class="result"><div class="k">Wax per candle</div><div class="v" id="each">–</div><div class="s" id="each-sub"></div></div>
+      <div class="result"><div class="k">Wax left over</div><div class="v" id="left">–</div><div class="s" id="left-sub"></div></div>
+    </div>
+  </form>
+
+  <h2>Candles per amount of wax</h2>
+  <table>
+    <thead><tr><th>Wax</th><th>4 oz jars</th><th>6 oz jars</th><th>8 oz jars</th><th>10 oz jars</th><th>12 oz jars</th><th>16 oz jars</th><th>Oil at 8%</th></tr></thead>
+    <tbody>
+      <tr><td>1 lb</td><td>4</td><td>3</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1.28 oz</td></tr>
+      <tr><td>5 lb</td><td>24</td><td>16</td><td>12</td><td>9</td><td>8</td><td>6</td><td>6.4 oz</td></tr>
+      <tr><td>10 lb</td><td>48</td><td>32</td><td>24</td><td>19</td><td>16</td><td>12</td><td>12.8 oz</td></tr>
+      <tr><td>20 lb</td><td>96</td><td>64</td><td>48</td><td>38</td><td>32</td><td>24</td><td>25.6 oz</td></tr>
+      <tr><td>50 lb</td><td>240</td><td>160</td><td>120</td><td>96</td><td>80</td><td>60</td><td>64 oz</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Jar sizes are fluid ounces, filled to the brim, at an 8% fragrance load, rounded down to whole candles. Several of these counts only just fit (10 lb in 8 oz jars works out to 24.08), so expect one or two fewer once you allow for wax left in the pitcher. Filling below the rim gets you more.</p>
+
+  <h2>How the numbers are worked out</h2>
+  <p class="formula">fill per candle = jar volume as water weight × 0.86<br>wax per candle = fill ÷ (1 + fragrance %)<br>candles = wax you have ÷ wax per candle (rounded down)<br>example: 8 fl oz → 236.6 g × 0.86 = 203.5 g ÷ 1.08 = 188.4 g wax; 4,536 g ÷ 188.4 g = 24 candles</p>
+  <p>The fragrance oil is added on top of the wax, so it stretches your batch a little. That's why 10 lb of wax fills slightly more jars than 10 lb of finished candle would.</p>
+
+  <h2>Tips</h2>
+  <ul>
+    <li><strong>Plan for waste.</strong> Some wax stays in the pitcher and some goes into top-up pours. Count on about 5% less than the chart.</li>
+    <li><strong>Measure your real fill line.</strong> Fill one jar with water to where the wax will sit, weigh the water, and enter that volume above (1 g of water = 1 ml).</li>
+    <li><strong>Buy fragrance oil to match.</strong> A 10 lb bag at 8% needs 12.8 oz of oil, so one 16 oz bottle covers it with some to spare.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <details><summary>How many candles does a 10 lb bag of soy wax make?</summary><p>About 24 in 8 oz jars or 16 in 12 oz jars. Soy wax is close to the 0.86 rule of thumb, so the chart works as a starting point. Do one test pour to check.</p></details>
+  <details><summary>How many candles can I make with 1 kg of wax?</summary><p>Five candles in 8 fl oz jars at 8% (1,000 g ÷ 188.4 g = 5.3), or ten in 4 fl oz jars. Switch the unit to kg in the calculator for other jars.</p></details>
+  <details><summary>How much wax do I need for one candle?</summary><p>About 6.65 oz (188 g) for an 8 oz jar at 8%. See <a href="../how-much-wax-for-8-oz-candle/">how much wax for an 8 oz candle</a> for other jar sizes.</p></details>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <a href="../">All calculators</a><a href="../about/">About</a><a href="../privacy/">Privacy</a>
+  <p>&copy; <span id="year"></span> Candle Maker Calculators. Results are estimates; test before you pour a full batch.</p>
+</div></footer>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  CC.bind('f', function () {
+    var sys = CC.val('system');
+    var waxG = CC.toG(CC.num('wax'), CC.val('waxUnit'));
+    var jarMl = CC.toMl(CC.num('jar'), CC.val('jarUnit'));
+    var p = (CC.num('pct') || 0) / 100;
+    var factor = CC.num('factor');
+    var ok = waxG > 0 && jarMl > 0 && factor > 0;
+    var each = jarMl * factor / (1 + p);
+    var n = ok ? Math.floor(waxG / each + 1e-9) : NaN;
+    CC.set('count', ok ? String(n) : '–');
+    CC.setMass('oil', ok ? waxG * p : NaN, sys);
+    CC.setMass('each', ok ? each : NaN, sys);
+    CC.setMass('left', ok ? waxG - n * each : NaN, sys);
+  });
+});
+</script>
+</body>
+</html>
